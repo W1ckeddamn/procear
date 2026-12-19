@@ -1,0 +1,41 @@
+[package]
+name = "procear"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Record or stream the audio of a single Windows application (WASAPI process loopback)"
+license = "MIT"
+repository = "https://github.com/W1ckeddamn/procear"
+readme = "README.md"
+keywords = ["audio", "wasapi", "windows", "loopback", "capture"]
+categories = ["multimedia::audio", "command-line-utilities"]
+
+[features]
+default = ["cli", "wav"]
+# The `procear` command-line tool.
+cli = ["dep:clap", "dep:ctrlc", "wav"]
+# WAV writing (`hound`), used by the CLI and the `capture_to_wav` example.
+wav = ["dep:hound"]
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"], optional = true }
+ctrlc = { version = "3.5.4", optional = true }
+hound = { version = "3.5.1", optional = true }
+sysinfo = "0.40.5"
+wasapi = "0.28.0"
+
+[lib]
+name = "procear"
+path = "src/lib.rs"
+
+[[bin]]
+name = "procear"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[example]]
+name = "capture_to_wav"
+required-features = ["wav"]
+
+[[example]]
+name = "levels"

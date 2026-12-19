@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procear"
+version = "0.2.0"
+description = "Звук одного приложения Windows в numpy (обёртка над procear.exe) и поиск образца в нём"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy"]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/W1ckeddamn/procear"
+Issues = "https://github.com/W1ckeddamn/procear/issues"
+
+[project.scripts]
+procear-detect = "procear.detect:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

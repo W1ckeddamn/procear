@@ -1,0 +1,11 @@
+/target
+.superpowers/
+__pycache__/
+*.egg-info/
+/python/build/
+/python/dist/
+/samples/
+/docs/superpowers/
+/python/src/procear/transcribe.py
+/python/tests/test_transcribe.py
+/transcribe-gigaam.cmd
